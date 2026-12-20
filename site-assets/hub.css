@@ -111,8 +111,6 @@ header p {
   margin-bottom: 48px;
   animation: fadeUp 0.8s ease-out both;
 }
-.section:nth-child(1) { animation-delay: 0.25s; }
-.section:nth-child(2) { animation-delay: 0.4s; }
 
 .section-header {
   display: flex; align-items: center; gap: 12px;
@@ -176,7 +174,8 @@ header p {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: revealCard 400ms cubic-bezier(0.4, 0, 0.2, 1) var(--card-delay, 0ms) backwards;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
   text-decoration: none;
   position: relative;
   overflow: hidden;
@@ -419,7 +418,7 @@ a.path-tag.other:hover {
 footer {
   text-align: center; margin-top: 48px; padding-top: 32px;
   border-top: 1px solid var(--border);
-  animation: fadeUp 0.8s ease-out 0.55s both;
+  animation: fadeUp 0.4s ease-out 0.6s both;
 }
 footer p {
   font-size: 11px; color: var(--text-dim); letter-spacing: 1px;
@@ -452,6 +451,9 @@ footer a:hover { text-decoration: underline; }
 }
 
 /* ANIMATIONS */
+@keyframes revealCard {
+  from { opacity: 0; transform: translateY(12px); }
+}
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -459,6 +461,14 @@ footer a:hover { text-decoration: underline; }
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .route-card:hover, .visit-btn { transform: none; }
 }
 
 /* RESPONSIVE */

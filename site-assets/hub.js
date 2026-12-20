@@ -1,6 +1,12 @@
-// Custom tooltip
+// Spread the stagger over at most 600 ms, leaving 400 ms for the final reveal.
+const cards = document.querySelectorAll('.route-card');
+const stagger = Math.min(16, 600 / Math.max(1, cards.length - 1));
+
 const tooltip = document.getElementById('tooltip');
-document.querySelectorAll('.route-card').forEach(card => {
+cards.forEach((card, i) => {
+  card.style.setProperty('--card-delay', Math.round(i * stagger) + 'ms');
+
+  // Custom tooltip
   card.addEventListener('mouseenter', e => {
     const tip = card.getAttribute('data-tip');
     if (!tip) return;
@@ -18,14 +24,3 @@ document.querySelectorAll('.route-card').forEach(card => {
 
 // Copyright year
 document.getElementById('year').textContent = new Date().getFullYear();
-
-// Stagger card animations
-document.querySelectorAll('.route-card').forEach((card, i) => {
-  card.style.opacity = '0';
-  card.style.transform = 'translateY(12px)';
-  card.style.transition = 'all 0.4s cubic-bezier(0.4,0,0.2,1)';
-  setTimeout(() => {
-    card.style.opacity = '1';
-    card.style.transform = 'translateY(0)';
-  }, 500 + i * 80);
-});

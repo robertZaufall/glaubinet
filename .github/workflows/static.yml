@@ -33,14 +33,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Check local assets
-        run: python3 check_assets.py
+      - name: Stage and validate public files
+        run: python3 check_assets.py --stage "$RUNNER_TEMP/hub"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: ${{ runner.temp }}/hub
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
