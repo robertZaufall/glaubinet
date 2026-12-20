@@ -7,12 +7,14 @@ before infrastructure work. Those sibling links are for local checkout navigatio
 ## Ownership and files
 
 This public repository owns the glaubi.net Project Hub directory. Edit `index.html`
-for cards, categories, copy and styling; `favicon.svg` for its icon; `robots.txt`
-for crawler policy. Linked applications and Cloudflare routing have separate
+for cards, categories and copy, `site-assets/hub.css` for styling, and
+`site-assets/hub.js` for behavior. Use `site-assets/favicon.svg` for its icon
+and `robots.txt` for crawler policy. Linked applications and Cloudflare routing have separate
 owners. A directory edit does not deploy or remove an application's route.
 
-The page has inline CSS and JavaScript and no package manager, build system or
-application backend. `.github/workflows/static.yml` deploys the repository root
+The page loads its assets with relative URLs.
+There is no package manager, build system or application backend.
+`.github/workflows/static.yml` deploys the repository root
 to GitHub Pages on `master` pushes and manual dispatch. Treat added non-hidden
 files, including this guide, as publicly served content. Keep credentials, private
 operational records and infrastructure evidence outside this checkout.
@@ -28,6 +30,9 @@ operational records and infrastructure evidence outside this checkout.
 - Keep fonts and the hub favicon under `site-assets/` with relative URLs; the
   domain-root favicon and `/assets/*` belong to the dashboard. Run
   `python3 check_assets.py` before publication. `robots.txt` is a crawler preference, not access control.
+- Keep scripts and styles in local files. The HTML policy also applies at the
+  Pages origin. Keep it aligned with the hub proxy's response policy, which
+  additionally prevents framing. Test both hosts for CSP violations.
 - Route changes require fresh DNS, route and deployed Worker inspection. Preserve
   other application mounts and the shared catch-all; its source is not here.
 

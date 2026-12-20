@@ -7,6 +7,10 @@ ROOT=Path(__file__).resolve().parent
 class Assets(HTMLParser):
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag == 'style' or (tag == 'script' and not a.get('src')):
+            raise ValueError(f'Inline <{tag}> blocked by the hub CSP')
+        if 'style' in a or any(name.startswith('on') for name in a):
+            raise ValueError(f'Inline style or event handler on <{tag}> blocked by the hub CSP')
         if tag in ('img','script','iframe','source','video','audio') and a.get('src'):check(a['src'],ROOT)
         if tag=='link' and set(a.get('rel','').split()) & {'stylesheet','icon','preload','preconnect','dns-prefetch'} and a.get('href'):check(a['href'],ROOT)
         if a.get('srcset'):
